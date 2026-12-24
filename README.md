@@ -9,7 +9,7 @@
 
 A Home Assistant integration that polls the inverter over the local network (Modbus RTU
 inside Solarman V5 frames, TCP port 8899 of the logger) and writes exactly one setting:
-the battery's grid charging current, to one of two fixed presets.
+the battery's grid charging current, to one of three fixed presets.
 
 <details>
 <summary>Goals, and why the existing integrations did not fit</summary>
@@ -113,7 +113,7 @@ Enabled by default (the names of the previous integration, for the same entity i
 | Grid Frequency, DC Temperature, AC Temperature | 79, 90, 91 | slow, 60 s |
 | Total Battery Charge, Total Battery Discharge, Total Load Consumption | 72-75, 85-86 | slow, 60 s |
 | Grid charging current (sensor: any value, also one set on the inverter's screen) | 230 | slow, 60 s |
-| Grid charging current preset (select: 30 A / 50 A) | 230 | slow, 60 s |
+| Grid charging current preset (select: 30 A / 50 A / 70 A) | 230 | slow, 60 s |
 | Connection (on while the values are fresh) | - | - |
 
 Disabled by default, read only when enabled: daily counters (battery charge and
@@ -185,10 +185,20 @@ the defaults.
 
 ## Writing the grid charging current
 
-Only through the **Grid charging current preset** select, and only its values: 30 A and
-50 A (register 230, which limits charging from the grid; solar charging is not limited by
-it). The values are a constant in the code (`GRID_CHARGE_PRESETS_A`), kept within the
+Only through the **Grid charging current preset** select, and only its values: 30 A, 50 A
+and 70 A (register 230, which limits charging from the grid; solar charging is not limited
+by it). The values are a constant in the code (`GRID_CHARGE_PRESETS_A`), kept within the
 inverter's limits by a test. There are no services and no other writable entities.
+
+70 A is meant for faster charging when it is needed, not for everyday use. Before using
+it:
+
+- The inverter's own limit, `Max A Charge` on its screen (register 210, the **Max charging
+  current** sensor, disabled by default), must not be lower: a lower one is expected to cap
+  the charge while the select still shows 70 A. The integration only reads it.
+- The battery, its BMS, fuse and cables must allow 70 A.
+- It takes about 17 A from a 220 V grid, more at a lower voltage: check what is left for
+  other loads. The integration does not go back to a lower preset by itself.
 
 Each attempt reads the register first (nothing is written if it already holds the
 value), writes it, and reads it back; the state always comes from the inverter. While

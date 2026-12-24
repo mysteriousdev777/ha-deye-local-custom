@@ -31,10 +31,12 @@ WRITE_DEADLINE: Final = 60.0
 WRITE_RETRY: Final = 10.0
 
 # The only values the grid charging current (register 230) can be set to, amperes:
-# 50 A - the everyday setting, proven over time; 30 A - the saving mode (less current
-# from the grid while charging), not proven yet. The model keeps them within the
-# inverter's limits (a test checks it).
-GRID_CHARGE_PRESETS_A: Final = (30, 50)
+# 50 A - the everyday setting; 30 A - the saving mode (less current from the grid while
+# charging); both proven over time. 70 A - turbo, for faster charging, not proven yet:
+# about 17 A from the grid, and only if the inverter's own limit (register 210, never
+# written here) is not lower. The highest preset is also the most this integration can
+# ever set. The model keeps them within the inverter's limits (a test checks it).
+GRID_CHARGE_PRESETS_A: Final = (30, 50, 70)
 
 
 class Tier(StrEnum):

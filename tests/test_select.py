@@ -40,7 +40,7 @@ async def select(hass: HomeAssistant, option: str) -> None:
 async def test_options(hass: HomeAssistant, entry: MockConfigEntry) -> None:
     current = hass.states.get(SELECT)
     assert current is not None
-    assert current.attributes["options"] == ["30 A", "50 A"]
+    assert current.attributes["options"] == ["30 A", "50 A", "70 A"]
     assert current.state == "50 A"
 
 
@@ -57,6 +57,18 @@ async def test_write_and_confirm(
     assert logger.registers[230] == 30
     assert hass.states.get(SELECT).state == "30 A"
     assert hass.states.get(SENSOR).state == "30"
+
+
+async def test_highest_preset(
+    hass: HomeAssistant, entry: MockConfigEntry, logger: FakeLogger
+) -> None:
+    """70 A is written to register 230 only: the inverter's own limit stays as it is."""
+    logger.requests.clear()
+    await select(hass, "70 A")
+    assert [r for r in logger.requests if r[0] == "write"] == [("write", 230, [70])]
+    assert logger.registers[210] == 120
+    assert hass.states.get(SELECT).state == "70 A"
+    assert hass.states.get(SENSOR).state == "70"
 
 
 async def test_same_value_is_not_written(
@@ -179,6 +191,8 @@ async def test_only_listed_options(hass: HomeAssistant, entry: MockConfigEntry) 
 async def test_coordinator_refuses_other_values(entry: MockConfigEntry) -> None:
     with pytest.raises(ServiceValidationError):
         await entry.runtime_data.async_write(230, 40)
+    with pytest.raises(ServiceValidationError):
+        await entry.runtime_data.async_write(230, 71)
     with pytest.raises(ServiceValidationError):
         await entry.runtime_data.async_write(210, 50)
 
