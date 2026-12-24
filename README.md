@@ -47,18 +47,18 @@ The existing options:
 
 ## Install
 
-Requires Home Assistant 2026.10.4 or newer. Home Assistant installs the requirements
+Requires Home Assistant 2026.12.2 or newer. Home Assistant installs the requirements
 itself: `pysolarmanv5==3.0.6` and `umodbus==1.0.4`.
 
 First give the logger a fixed address in your router: the integration keeps the address
 it was added with.
 
-[![Open in the Marketplace or HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mysteriousdev777&repository=ha-deye-local-custom&category=integration)
+[![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mysteriousdev777&repository=ha-deye-local-custom&category=integration)
 
-The button opens this repository in the Marketplace (Home Assistant 2026.11 or newer) or
-in HACS (older versions). Then go on from **Install** or **Download** in the steps below.
+The button opens this repository in the Marketplace. Then go on from **Install** in the
+steps below.
 
-### Home Assistant 2026.11 or newer: Marketplace
+### Install from the Marketplace
 
 1. **Settings → Marketplace → Add from link** (top-right).
 2. Enter `mysteriousdev777/ha-deye-local-custom` and click **Add**; if asked for **Type**,
@@ -67,17 +67,6 @@ in HACS (older versions). Then go on from **Install** or **Download** in the ste
 3. Open **Deye Local Custom** in the list, click **Install** and **Install** again to
    confirm.
 4. Restart Home Assistant: **Settings → ⋮** (top-right) **→ Restart Home Assistant**.
-
-### Older Home Assistant: HACS
-
-1. Make sure [HACS](https://hacs.xyz/) is installed.
-2. Open **HACS** in the Home Assistant sidebar, then the **⋮** menu in the top-right
-   corner → **Custom repositories**.
-3. In **Repository** enter `https://github.com/mysteriousdev777/ha-deye-local-custom`, as
-   **Type** choose **Integration**, click **Add** and close the dialog.
-4. Search for **Deye Local Custom** in HACS, open it, click **Download** in the
-   bottom-right corner and **Download** again in the dialog.
-5. Restart Home Assistant: **Settings → ⋮** (top-right) **→ Restart Home Assistant**.
 
 ### Add the inverter
 

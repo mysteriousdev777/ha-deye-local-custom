@@ -10,10 +10,10 @@ permissions:
   contents: read
 
 jobs:
-  # Home Assistant 2026.10.4 is also the minimum of hacs.json and the README: change
+  # Home Assistant 2026.12.2 is also the minimum of hacs.json and the README: change
   # them together.
   tests:
-    name: Tests and lint (Home Assistant 2026.10.4, Python 3.14)
+    name: Tests and lint (Home Assistant 2026.12.2, Python 3.14)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
